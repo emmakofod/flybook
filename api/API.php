@@ -54,12 +54,13 @@ function Get(){
 function Login(){
     global $conn;
 //    echo "1";
-    $records = $conn->prepare('SELECT id, name FROM passengers WHERE email=? and password=?');
-    $records->execute([$_POST['email'], md5($_POST['pass'])]);
+    $records = $conn->prepare('SELECT id, name, password FROM passengers WHERE email=?');
+    $records->execute([$_POST['email']]);
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
     // var_dump( $results);
-    if(count($results) > 0) {
-        $token=md5(rand());
+    if(count($results) > 0 && password_verify($_POST['pass'], $results[0]['password'])) {
+        unset($results[0]['password']);
+        $token=bin2hex(random_bytes(32));
         $sql = "UPDATE passengers SET token=? where email=?";
         $stmt = $conn->prepare($sql);
 //        echo $sql;
@@ -84,7 +85,7 @@ function Book(){
     $records->execute([$_POST['passenger'], $_POST['token']]);
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
     // var_dump( $results);
-    if(count($results) > 0) {
+    if(count($results) > 0 && $_POST['token'] !== '') {
         $sql = "INSERT INTO bookings (passenger, flight, status) VALUES (?, ?, 'OK')";
         $stmt = $conn->prepare($sql);
 

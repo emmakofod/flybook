@@ -4044,8 +4044,8 @@ CREATE TABLE `passengers` (
 --
 
 INSERT INTO `passengers` (`id`, `name`, `email`, `phone`, `travel_document_no`, `password`, `token`) VALUES
-(1, 'Alice', 'alice@its.dk', '12782390', 'PAS-456789', 'dfd7c8cf918a11426b5e0996636b1229', 'd6e2d835ff1b2926ba7ae96058ecd116'),
-(2, 'Bob', 'bob@its.dk', '784512546', 'ID-4567889', 'a12dc5bac0376c86401ffa437cc24ade', '');
+(1, 'Alice', 'alice@its.dk', '12782390', 'PAS-456789', '$2y$10$DTGw8yzRM3R/bjMKxPcfLOhE7wnc1f6nqh51OaO.tKf1u/zF2WH1C', ''),
+(2, 'Bob', 'bob@its.dk', '784512546', 'ID-4567889', '$2y$10$iuPqKDln5cN3gkCdRfe6s.cczIw1uOu0X/gbH7TmGUZuNG84bFBJ2', '');
 
 --
 -- Begrænsninger for dumpede tabeller
