@@ -54,7 +54,7 @@ function Get(){
 function Login(){
     global $conn;
 //    echo "1";
-    $records = $conn->prepare('SELECT * FROM passengers WHERE email=? and password=?');
+    $records = $conn->prepare('SELECT id, name FROM passengers WHERE email=? and password=?');
     $records->execute([$_GET['email'], md5($_GET['pass'])]);
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
     // var_dump( $results);
@@ -85,7 +85,7 @@ function Book(){
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
     // var_dump( $results);
     if(count($results) > 0) {
-        $sql = "INSERT INTO bookings (passenger, flight,status) VALUES (?, ?, 'OK')";
+        $sql = "INSERT INTO bookings (passenger, flight, status) VALUES (?, ?, 'OK')";
         $stmt = $conn->prepare($sql);
 
         if ($stmt->execute([$_GET['passenger'], $_GET['flight']])){
