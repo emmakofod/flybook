@@ -9,10 +9,9 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=flybook
-      - MYSQL_ROOT_USER=flybook_app
+      - MYSQL_ROOT_USER=root
+      - MYSQL_USER=flybook_app
       - MYSQL_PASSWORD=${DB_PASSWORD}
-    ports:
-      - 3307:3306
     volumes:
       - ./sql:/docker-entrypoint-initdb.d
     networks:
