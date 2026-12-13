@@ -270,16 +270,9 @@
 
 
         $.ajax({
-            url: URL + '&action=book' +
-            '&passenger=' + userId +
-            '&token=' + userToken +
-            '&flight=' + flightId,
-            method: 'GET',
-            dataType: 'json',
-            success: function (res) {
-                alert(res[0].statusDescription);
-                window.location.replace("book.html");
-            }
+            url: URL + '&action=book',
+            method: 'POST',
+            data: { passenger: userId, token: userToken, flight: flightId },
         });
 
     })

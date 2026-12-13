@@ -55,7 +55,7 @@ function Login(){
     global $conn;
 //    echo "1";
     $records = $conn->prepare('SELECT id, name FROM passengers WHERE email=? and password=?');
-    $records->execute([$_GET['email'], md5($_GET['pass'])]);
+    $records->execute([$_POST['email'], md5($_POST['pass'])]);
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
     // var_dump( $results);
     if(count($results) > 0) {
@@ -63,7 +63,7 @@ function Login(){
         $sql = "UPDATE passengers SET token=? where email=?";
         $stmt = $conn->prepare($sql);
 //        echo $sql;
-        if( $stmt->execute([$token, $_GET['email']]) ) {
+        if( $stmt->execute([$token, $_POST['email']]) ) {
             $results[0]["token"]=$token;
         }
         $obj=["status"=>"200","statusDescription"=>"Ok"];
@@ -81,14 +81,14 @@ function Book(){
     global $conn;
 
     $records = $conn->prepare('SELECT * FROM passengers WHERE id=? and token=?');
-    $records->execute([$_GET['passenger'], $_GET['token']]);
+    $records->execute([$_POST['passenger'], $_POST['token']]);
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
     // var_dump( $results);
     if(count($results) > 0) {
         $sql = "INSERT INTO bookings (passenger, flight, status) VALUES (?, ?, 'OK')";
         $stmt = $conn->prepare($sql);
 
-        if ($stmt->execute([$_GET['passenger'], $_GET['flight']])){
+        if ($stmt->execute([$_POST['passenger'], $_POST['flight']])){
             $obj=["status"=>"200","statusDescription"=>"OK"];
             $jsonObj="[".json_encode($obj)."]";
         }
