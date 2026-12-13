@@ -17,7 +17,6 @@ else{
 
 function Get(){
     global $conn;
-//    echo "1";
     switch($_GET["items"]){
         case "airport":
             $records = $conn->prepare('SELECT * FROM airports WHERE airport like ? or code like ?');
@@ -53,17 +52,14 @@ function Get(){
 
 function Login(){
     global $conn;
-//    echo "1";
     $records = $conn->prepare('SELECT id, name, password FROM passengers WHERE email=?');
     $records->execute([$_POST['email']]);
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
-    // var_dump( $results);
     if(count($results) > 0 && password_verify($_POST['pass'], $results[0]['password'])) {
         unset($results[0]['password']);
         $token=bin2hex(random_bytes(32));
         $sql = "UPDATE passengers SET token=? where email=?";
         $stmt = $conn->prepare($sql);
-//        echo $sql;
         if( $stmt->execute([$token, $_POST['email']]) ) {
             $results[0]["token"]=$token;
         }
@@ -84,9 +80,8 @@ function Book(){
     $records = $conn->prepare('SELECT * FROM passengers WHERE id=? and token=?');
     $records->execute([$_POST['passenger'], $_POST['token']]);
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
-    // var_dump( $results);
     if(count($results) > 0 && $_POST['token'] !== '') {
-        $sql = "INSERT INTO bookings (passenger, flight, status) VALUES (?, ?, 'OK')";
+        $sql = "INSERT INTO bookings (passenger, flight,status) VALUES (?, ?, 'OK')";
         $stmt = $conn->prepare($sql);
 
         if ($stmt->execute([$_POST['passenger'], $_POST['flight']])){
@@ -105,4 +100,6 @@ function Book(){
     }
     echo $jsonObj;
 }
+
+
 ?>
