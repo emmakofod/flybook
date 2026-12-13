@@ -7,10 +7,10 @@ services:
     command: --default-authentication-plugin=mysql_native_password
     restart: always
     environment:
-      - MYSQL_ROOT_PASSWORD=12345678
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=flybook
-      - MYSQL_ROOT_USER=root
-      - MYSQL_PASSWORD=12345678
+      - MYSQL_ROOT_USER=flybook_app
+      - MYSQL_PASSWORD=${DB_PASSWORD}
     ports:
       - 3307:3306
     volumes:
@@ -21,8 +21,8 @@ services:
     build: .
     environment: 
       - DB_SERVER=db
-      - DB_USER=root
-      - DB_PASSWORD=12345678
+      - DB_USER=flybook_app
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_NAME=flybook
     ports:
       - "8000:80"
