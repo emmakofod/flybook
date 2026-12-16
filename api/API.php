@@ -1,6 +1,13 @@
 <?php
 require 'database.php';
 
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Strict',
+    'secure' => false,
+]);
+session_start();
+
 if($_GET["API_KEY"]=="Flight booker 1.2 plus edition"){
     switch($_GET["action"]){
         case "get":Get();break;
@@ -57,12 +64,9 @@ function Login(){
     $results = $records->fetchAll(PDO::FETCH_ASSOC);
     if(count($results) > 0 && password_verify($_POST['pass'], $results[0]['password'])) {
         unset($results[0]['password']);
-        $token=bin2hex(random_bytes(32));
-        $sql = "UPDATE passengers SET token=? where email=?";
-        $stmt = $conn->prepare($sql);
-        if( $stmt->execute([$token, $_POST['email']]) ) {
-            $results[0]["token"]=$token;
-        }
+        // Nyt session-ID ved login 
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $results[0]['id'];
         $obj=["status"=>"200","statusDescription"=>"Ok"];
         array_unshift($results,$obj);
         $jsonObj= json_encode($results);
@@ -77,14 +81,12 @@ function Login(){
 function Book(){
     global $conn;
 
-    $records = $conn->prepare('SELECT * FROM passengers WHERE id=? and token=?');
-    $records->execute([$_POST['passenger'], $_POST['token']]);
-    $results = $records->fetchAll(PDO::FETCH_ASSOC);
-    if(count($results) > 0 && $_POST['token'] !== '') {
+    // Brugeren hentes fra sessionen på serveren
+    if(isset($_SESSION['user_id'])) {
         $sql = "INSERT INTO bookings (passenger, flight,status) VALUES (?, ?, 'OK')";
         $stmt = $conn->prepare($sql);
 
-        if ($stmt->execute([$_POST['passenger'], $_POST['flight']])){
+        if ($stmt->execute([$_SESSION['user_id'], $_POST['flight']])){
             $obj=["status"=>"200","statusDescription"=>"OK"];
             $jsonObj="[".json_encode($obj)."]";
         }

@@ -257,31 +257,25 @@
     }
  
     $(document).on('click', '.bookBtn', function () {
- 
-        if (localStorage.getItem('user') === null) {
-            alert('You need to login');
-            window.location.replace("index.html");
-            return;
-        }
- 
-        var user = JSON.parse(localStorage.getItem('user'));
-        var userId = user.id;
-        var userToken = user.token;
+
         var flightId = $(this).attr('data-id');
-        console.log("[LOG - book.html:284] " + flightId);
- 
- 
+
         $.ajax({
             url: URL + '&action=book',
             method: 'POST',
-            data: { passenger: userId, token: userToken, flight: flightId },
+            data: { flight: flightId },
             dataType: 'json',
             success: function (res) {
+                if (res[0].status == 470) {
+                    alert('You need to login');
+                    window.location.replace("index.html");
+                    return;
+                }
                 alert(res[0].statusDescription);
                 window.location.replace("book.html");
             }
         });
- 
+
     })
  
  

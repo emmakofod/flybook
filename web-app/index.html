@@ -51,7 +51,6 @@
                 dataType: 'json',
                 success: function (res) {
                     if(res[0].status == 200){
-                        localStorage.setItem('user', JSON.stringify(res[1]));
                         window.location.replace("book.html");
                     } else {
                         alert('The login info you entered are not correct!');
